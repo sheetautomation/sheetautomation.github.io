@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表記ゆれ・重複チェック＆月別集計｜無料Excelデータ整形ツール</title>
+<meta name="description" content="ExcelやCSVの表記ゆれ・重複・日付のばらつきをブラウザだけでチェックし、月別集計まで自動で出す無料ツール。登録不要、データは外部送信されません。">
+<meta property="og:title" content="表記ゆれ・重複チェック＆月別集計｜無料ツール">
+<meta property="og:description" content="貼るだけで、表記ゆれ・重複・月別集計を確認。登録不要・ブラウザ内処理。">
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;color:#1a1a1a;background:#f7f9f7;line-height:1.7}
+header{background:#217346;color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:26px}
+main{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+.card{background:#fff;border:1px solid #dfe7df;border-radius:12px;padding:20px;margin:16px 0}
+textarea{width:100%;height:180px;box-sizing:border-box;font-family:monospace;font-size:13px;padding:10px;border:1px solid #bbb;border-radius:8px}
+button{background:#217346;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;cursor:pointer;margin:8px 8px 0 0}
+button.sub{background:#fff;color:#217346;border:2px solid #217346}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left}
+th{background:#eaf3ec}
+.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:12px}
+.cta{background:#eaf3ec;border:2px solid #217346;border-radius:12px;padding:20px;text-align:center}
+.cta a{display:inline-block;background:#217346;color:#fff;text-decoration:none;padding:14px 28px;border-radius:8px;font-size:17px;font-weight:bold}
+small{color:#555}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"表記ゆれ・重複チェック＆月別集計","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<header>
+<h1>表記ゆれ・重複チェック＆月別集計</h1>
+<p>Excel・CSVのデータを貼るだけ。集計が合わない原因をその場で見つけます。<br>登録不要・無料・データはブラウザの外に送信されません。</p>
+</header>
+<main>
+<section class="card">
+<h2>使い方</h2>
+<ol>
+<li>Excelで「日付・商品名（または取引先）・数量・金額」の4列をコピーして、下に貼り付けます（CSV貼り付けも可）。</li>
+<li>「チェックして集計」を押すと、重複行・表記ゆれ候補・日付や金額の形式ばらつきと、月別集計が表示されます。</li>
+</ol>
+<textarea id="input" placeholder="2026/12/01,りんご,10,3000&#10;2026-12-02,リンゴ,5,1500&#10;2026年12月3日,りんご ,10,￥3,000"></textarea>
+<div>
+<button id="run">チェックして集計</button>
+<button class="sub" id="sample">サンプルで試す</button>
+</div>
+<div id="result"></div>
+</section>
+
+<section class="cta">
+<h2>毎月の集計を、貼るだけで終わらせたい方へ</h2>
+<p>このチェックで見つかる表記ゆれ・重複・日付ばらつきを、Excel／Googleスプレッドシートで自動で直して月別集計するテンプレートの<strong>無料お試し版</strong>を配布中です（100行まで）。</p>
+<a href="https://sheetautomation.booth.pm/items/9487789" rel="noopener">無料お試し版をダウンロード</a>
+<p><small>有料版は1,000行対応・表記ゆれ対応表つき。まずは無料版でお試しください。</small></p>
+</section>
+
+<section class="card">
+<h2>月別集計が合わない3大原因</h2>
+<h3>1. 表記ゆれ</h3>
+<p>「りんご」「リンゴ」「りんご 」（末尾スペース）はExcelでは別物として集計されます。全角・半角、カタカナ・ひらがな、株式会社の有無も同じです。</p>
+<h3>2. 重複行</h3>
+<p>同じデータを2回貼り付けると、その分だけ金額が二重に数えられます。日付・商品・金額がすべて同じ行は重複の候補です。</p>
+<h3>3. 日付・金額の形式ばらつき</h3>
+<p>「2026/12/1」「2026-12-01」「2026年12月1日」が混ざると月別集計から漏れます。金額の「￥3,000」「３０００円」も数値として扱われないことがあります。</p>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>データは外部に送信されますか？</h3>
+<p>いいえ。処理はすべてお使いのブラウザの中で行われ、入力データがサーバーへ送られることはありません。</p>
+<h3>何行まで使えますか？</h3>
+<p>このページでは数千行程度まで確認できます。毎月の集計を自動化したい場合は、無料お試し版テンプレート（100行）からお試しください。</p>
+<h3>Googleスプレッドシートのデータも使えますか？</h3>
+<p>はい。セル範囲をコピーして貼り付けるだけで使えます。</p>
+</section>
+<footer><small>sheetautomation｜Excel・Googleスプレッドシート業務効率化テンプレート</small></footer>
+</main>
+<script>
+function normDate(s){
+  s=String(s).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+  let m=s.match(/(\d{4})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
+  if(!m) return null;
+  return m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0");
+}
+function normNum(s){
+  s=String(s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[￥¥円,\s]/g,"");
+  const n=parseFloat(s); return isNaN(n)?null:n;
+}
+function kanaKey(s){
+  return String(s).trim().replace(/\s+/g,"")
+    .replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    .toLowerCase();
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+document.getElementById("sample").onclick=()=>{
+  document.getElementById("input").value=[
+    "2026/12/01,りんご,10,3000",
+    "2026-12-02,リンゴ,5,1500",
+    "2026年12月3日,りんご ,10,￥3,000",
+    "2026/12/01,りんご,10,3000",
+    "2026/11/15,みかん,20,4000",
+    "2026-11-20,ミカン,10,２０００円"
+  ].join("\n");
+};
+document.getElementById("run").onclick=()=>{
+  const raw=document.getElementById("input").value.trim();
+  const out=document.getElementById("result");
+  if(!raw){out.innerHTML='<p class="warn">データを貼り付けてください。</p>';return;}
+  const lines=raw.split(/\r?\n/).filter(l=>l.trim());
+  const seen={},dups=[],groups={},monthly={},bad=[];
+  let totalQty=0,totalAmt=0,valid=0;
+  lines.forEach((line,i)=>{
+    const cols=line.split(/\t|,/).map(c=>c.trim());
+    if(cols.length<4){bad.push(i+1);return;}
+    const d=normDate(cols[0]),name=cols[1],qty=normNum(cols[2]),amt=normNum(cols[3]);
+    if(!d||qty===null||amt===null){bad.push(i+1);return;}
+    const key=[d,name,qty,amt].join("|");
+    if(seen[key]){dups.push(i+1);return;}
+    seen[key]=1;valid++;
+    const k=kanaKey(name);
+    (groups[k]=groups[k]||new Set()).add(name);
+    const month=d.slice(0,7);
+    monthly[month]=monthly[month]||{qty:0,amt:0};
+    monthly[month].qty+=qty;monthly[month].amt+=amt;
+    totalQty+=qty;totalAmt+=amt;
+  });
+  const variants=Object.values(groups).filter(s=>s.size>1);
+  let h="<h3>結果</h3><p>有効行："+valid+"行／数量合計："+totalQty.toLocaleString()+"／金額合計："+totalAmt.toLocaleString()+"円</p>";
+  if(dups.length)h+='<p class="warn">重複の疑い：'+dups.length+'行（'+dups.join(", ")+'行目）を集計から除外しました。</p>';
+  if(bad.length)h+='<p class="warn">形式が読めない行：'+bad.length+'行（'+bad.join(", ")+'行目）。日付・数量・金額の形式を確認してください。</p>';
+  if(variants.length){
+    h+="<h4>表記ゆれ候補</h4><ul>"+variants.map(s=>"<li>"+[...s].map(esc).join(" ／ ")+"</li>").join("")+"</ul>";
+  }else{h+="<p>表記ゆれ候補は見つかりませんでした。</p>";}
+  h+="<h4>月別集計（重複除外後）</h4><table><tr><th>月</th><th>数量</th><th>金額</th></tr>"+
+    Object.keys(monthly).sort().map(m=>"<tr><td>"+m+"</td><td>"+monthly[m].qty.toLocaleString()+"</td><td>"+monthly[m].amt.toLocaleString()+"円</td></tr>").join("")+"</table>";
+  h+='<p>この整形と集計を毎回自動でやるのが、<a href="https://sheetautomation.booth.pm/items/9487789" rel="noopener">無料お試し版テンプレート</a>です。</p>';
+  out.innerHTML=h;
+};
+</script>
+</body>
+</html>
