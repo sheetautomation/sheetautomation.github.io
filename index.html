@@ -114,7 +114,7 @@ document.getElementById("run").onclick=()=>{
   lines.forEach((line,i)=>{
     const cols=line.split(/\t|,/).map(c=>c.trim());
     if(cols.length<4){bad.push(i+1);return;}
-    const d=normDate(cols[0]),name=cols[1],qty=normNum(cols[2]),amt=normNum(cols[3]);
+    const d=normDate(cols[0]),name=cols[1],qty=normNum(cols[2]),amt=normNum(cols.slice(3).join(","));
     if(!d||qty===null||amt===null){bad.push(i+1);return;}
     const key=[d,name,qty,amt].join("|");
     if(seen[key]){dups.push(i+1);return;}
